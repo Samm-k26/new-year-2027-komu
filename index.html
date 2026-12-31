@@ -556,6 +556,38 @@
       color: rgba(216, 199, 180, 0.72);
     }
 
+    .call-stage.ringing .avatar-circle {
+      animation: avatarRingPulse 1.45s ease-in-out infinite;
+    }
+
+    @keyframes avatarRingPulse {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.055) rotate(-2deg); }
+      30% { transform: scale(1.04) rotate(2deg); }
+      42% { transform: scale(1.05) rotate(-1.5deg); }
+      55% { transform: scale(1) rotate(0deg); }
+    }
+
+    .ring-tap-note {
+      display: none;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--gold-soft);
+      opacity: 0.88;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .ring-tap-note.show {
+      display: inline-block;
+      animation: gentleFade 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFade {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
     .connected-banner {
       display: none;
       margin-top: 22px;
@@ -1336,6 +1368,7 @@
               Call Pick Karo, <span data-name>Komu</span>
             </button>
             <span class="call-hint">Sound on rakhna agar ho sake &bull; Ek chhota sa surprise hai</span>
+            <span id="ring-tap-note" class="ring-tap-note">Ring bajane ke liye screen pe kahin bhi tap karo</span>
           </div>
 
           <div class="connected-banner" id="connected-banner">
@@ -1643,19 +1676,30 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
       }
 
-      // ---- Audio Engine: music.mp3 with warm Kalimba Web Audio fallback ----
+      // ---- Audio Engine: Ringtone + music.mp3 with warm Kalimba Web Audio fallback ----
       let audioCtx = null;
       let isPlaying = false;
       let musicMode = 'synth'; // 'mp3' | 'synth'
       let mp3Audio = null;
       let synthTimer = null;
       let masterGain = null;
+      let ringGain = null;
+      let ringActive = false;
+      let ringMutedByUser = false;
+      let ringTimer = null;
+      let callPickedUp = false;
       const soundBtn = document.getElementById('sound-toggle');
       const soundLabel = document.getElementById('sound-label');
+      const ringTapNote = document.getElementById('ring-tap-note');
 
       function updateSoundUI() {
-        soundBtn.classList.toggle('playing', isPlaying);
-        soundLabel.textContent = isPlaying ? 'Music On' : 'Music Off';
+        const on = (!callPickedUp && currentIdx === 0) ? ringActive : isPlaying;
+        soundBtn.classList.toggle('playing', on);
+        if (!callPickedUp && currentIdx === 0) {
+          soundLabel.textContent = ringActive ? 'Ring On' : 'Ring Off';
+        } else {
+          soundLabel.textContent = isPlaying ? 'Music On' : 'Music Off';
+        }
       }
 
       function ensureCtx() {
@@ -1666,6 +1710,14 @@
           masterGain = audioCtx.createGain();
           masterGain.gain.value = 0.22;
           masterGain.connect(audioCtx.destination);
+          ringGain = audioCtx.createGain();
+          ringGain.gain.value = 0.34;
+          ringGain.connect(audioCtx.destination);
+          audioCtx.addEventListener('statechange', () => {
+            if (audioCtx.state === 'running' && !callPickedUp && currentIdx === 0 && !ringMutedByUser && !ringActive) {
+              beginRingLoop();
+            }
+          });
         }
         if (audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
@@ -1808,6 +1860,16 @@
       }
 
       soundBtn.addEventListener('click', () => {
+        if (!callPickedUp && currentIdx === 0) {
+          if (ringActive) {
+            ringMutedByUser = true;
+            stopRingtone();
+          } else {
+            ringMutedByUser = false;
+            tryStartRingtone(true);
+          }
+          return;
+        }
         if (isPlaying) stopMusic();
         else startMusic();
       });
@@ -1836,6 +1898,16 @@
         document.body.classList.toggle('mode-paper', mode === 'paper');
 
         fireworksActive = (index === 5 && finaleUnlocked);
+        if (index !== 0) {
+          stopRingtone();
+          if (callInterval) {
+            clearInterval(callInterval);
+            callInterval = null;
+          }
+        } else if (!callPickedUp && !ringMutedByUser) {
+          tryStartRingtone(false);
+        }
+        updateSoundUI();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -1846,20 +1918,178 @@
         });
       });
 
-      // ---- Chapter 0: Incoming Call ----
+      // ---- Chapter 0: Incoming Call & Ringtone ----
       const callStage = document.getElementById('call-stage');
       const pickupBtn = document.getElementById('btn-pickup');
       const callTimerEl = document.getElementById('call-timer');
       let callSeconds = 0;
       let callInterval = null;
+      let unlockBound = false;
+
+      function playRingNote(freq, startOffset, dur, vol) {
+        if (!audioCtx || !ringGain || audioCtx.state !== 'running') return;
+        const t = audioCtx.currentTime + startOffset;
+        const osc = audioCtx.createOscillator();
+        const harmonic = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        const hg = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        harmonic.type = 'triangle';
+        harmonic.frequency.setValueAtTime(freq * 2, t);
+        hg.gain.value = 0.14;
+
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        osc.connect(g);
+        harmonic.connect(hg);
+        hg.connect(g);
+        g.connect(ringGain);
+
+        osc.start(t);
+        harmonic.start(t);
+        osc.stop(t + dur + 0.04);
+        harmonic.stop(t + dur + 0.04);
+      }
+
+      function playRingCycle() {
+        if (!ringActive || callPickedUp || currentIdx !== 0) return;
+        if (ringGain && audioCtx) {
+          ringGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          ringGain.gain.setValueAtTime(0.34, audioCtx.currentTime);
+        }
+        // Warm smartphone-style dual-burst incoming call chime (E major)
+        const burst1 = [
+          [659.25, 0.00, 0.42, 0.42],
+          [830.61, 0.11, 0.42, 0.36],
+          [987.77, 0.22, 0.46, 0.42],
+          [1318.51, 0.33, 0.56, 0.34]
+        ];
+        const burst2 = [
+          [659.25, 0.72, 0.42, 0.40],
+          [830.61, 0.83, 0.42, 0.36],
+          [987.77, 0.94, 0.46, 0.42],
+          [1108.73, 1.05, 0.44, 0.36],
+          [987.77, 1.18, 0.62, 0.38]
+        ];
+        burst1.concat(burst2).forEach(([f, off, d, v]) => playRingNote(f, off, d, v));
+        try {
+          if (navigator.vibrate) navigator.vibrate([180, 120, 180, 1000]);
+        } catch (_) {}
+      }
+
+      function beginRingLoop() {
+        if (callPickedUp || currentIdx !== 0 || ringMutedByUser || ringActive) return;
+        ringActive = true;
+        callStage.classList.add('ringing');
+        if (ringTapNote) ringTapNote.classList.remove('show');
+        removeUnlockListeners();
+        updateSoundUI();
+        playRingCycle();
+        ringTimer = setInterval(playRingCycle, 2850);
+      }
+
+      function stopRingtone() {
+        ringActive = false;
+        callStage.classList.remove('ringing');
+        if (ringTapNote) ringTapNote.classList.remove('show');
+        if (ringTimer) {
+          clearInterval(ringTimer);
+          ringTimer = null;
+        }
+        if (ringGain && audioCtx) {
+          const t = audioCtx.currentTime;
+          ringGain.gain.cancelScheduledValues(t);
+          ringGain.gain.setTargetAtTime(0.0001, t, 0.02);
+        }
+        try {
+          if (navigator.vibrate) navigator.vibrate(0);
+        } catch (_) {}
+        removeUnlockListeners();
+        updateSoundUI();
+      }
+
+      function onFirstUnlock(e) {
+        if (callPickedUp || currentIdx !== 0 || ringMutedByUser) {
+          removeUnlockListeners();
+          return;
+        }
+        if (e.target && e.target.closest && (e.target.closest('#btn-pickup') || e.target.closest('#sound-toggle') || e.target.closest('.dot-btn'))) {
+          return;
+        }
+        tryStartRingtone(true);
+      }
+
+      function bindUnlockListeners() {
+        if (unlockBound || callPickedUp) return;
+        unlockBound = true;
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+          document.addEventListener(evt, onFirstUnlock, { passive: true });
+        });
+      }
+
+      function removeUnlockListeners() {
+        if (!unlockBound) return;
+        unlockBound = false;
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+          document.removeEventListener(evt, onFirstUnlock);
+        });
+      }
+
+      function tryStartRingtone(fromGesture) {
+        if (callPickedUp || currentIdx !== 0 || ringMutedByUser) return;
+        const ctx = ensureCtx();
+        if (!ctx) return;
+
+        if (ctx.state === 'running') {
+          beginRingLoop();
+          return;
+        }
+
+        ctx.resume().then(() => {
+          if (ctx.state === 'running' && !callPickedUp && currentIdx === 0 && !ringMutedByUser) {
+            beginRingLoop();
+          } else if (!fromGesture && !callPickedUp) {
+            if (ringTapNote) ringTapNote.classList.add('show');
+            bindUnlockListeners();
+          }
+        }).catch(() => {
+          if (!callPickedUp) {
+            if (ringTapNote) ringTapNote.classList.add('show');
+            bindUnlockListeners();
+          }
+        });
+
+        // Show subtle hint immediately if autoplay stays blocked after initial load attempt
+        if (!fromGesture) {
+          setTimeout(() => {
+            if (!ringActive && !callPickedUp && currentIdx === 0 && !ringMutedByUser) {
+              if (ringTapNote) ringTapNote.classList.add('show');
+              bindUnlockListeners();
+            }
+          }, 260);
+        }
+      }
+
+      if (ringTapNote) {
+        ringTapNote.addEventListener('click', () => {
+          ringMutedByUser = false;
+          tryStartRingtone(true);
+        });
+      }
 
       pickupBtn.addEventListener('click', () => {
         if (callStage.classList.contains('connected')) return;
+        callPickedUp = true;
+        stopRingtone();
         callStage.classList.add('connected');
         document.getElementById('call-status-text').textContent = 'On Call • Safe Space Active';
+        playChime(523.25, 1.2, 0.24);
+        setTimeout(() => playChime(659.25, 1.4, 0.2), 140);
         startMusic();
-        playChime(523.25, 1.2, 0.25);
-        setTimeout(() => playChime(659.25, 1.4, 0.22), 140);
 
         callSeconds = 1;
         callInterval = setInterval(() => {
@@ -1873,6 +2103,10 @@
           goTo(1);
         }, 1500);
       });
+
+      // Attempt to ring immediately when the link opens
+      tryStartRingtone(false);
+      updateSoundUI();
 
       // ---- Chapter 2: Comfort Call Dialer ----
       const moodData = {
