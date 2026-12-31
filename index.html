@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027, Komu</title>
+  <meta name="description" content="Ek chhota sa New Year 2027 surprise — Komal (Komu) ke liye, meri chosen sister, jisse baat karke sab halka lagta hai." />
+  <meta property="og:title" content="Call Lagaya, Komu? — Happy New Year 2027" />
+  <meta property="og:description" content="Nov 2025 se ab tak — ek chhota sa New Year keepsake, sirf meri sabse khaas behen ke liye." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1b1512" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Warm Dusk & Antique Parchment Palette — Zero purple, zero neon */
+      --dusk-deep: #15110e;
+      --dusk-mid: #231b16;
+      --dusk-warm: #32241c;
+      --paper-bg: #faf3e8;
+      --paper-alt: #f2e6d3;
+      --paper-edge: #e2d1b8;
+      --ink-light: #fdf6ec;
+      --ink-light-muted: #d8c7b4;
+      --ink-dark: #281d18;
+      --ink-dark-muted: #6c574a;
+      --gold: #e5a343;
+      --gold-soft: #f5cc7f;
+      --gold-deep: #b67622;
+      --terracotta: #cc6e4e;
+      --terracotta-deep: #a34d31;
+      --sage: #6a8767;
+      --shadow-warm: 0 22px 55px rgba(10, 6, 3, 0.34);
+      --shadow-paper: 0 18px 42px rgba(48, 30, 16, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --font-display: 'Cormorant Garamond', Georgia, 'Palatino Linotype', serif;
+      --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--dusk-deep);
+      color: var(--ink-light);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background-color 0.9s var(--ease-soft), color 0.7s var(--ease-soft);
+    }
+
+    body.mode-paper {
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+    }
+
+    /* Subtle tactile paper / film grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Background atmospheric canvas (fairy lights + fireworks) */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.8s var(--ease-soft);
+    }
+
+    body.mode-paper #bg-canvas {
+      opacity: 0.14;
+    }
+
+    /* Top chrome: subtle chapter progress & audio button */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: max(14px, env(safe-area-inset-top)) 18px 14px;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .chapter-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(24, 18, 14, 0.55);
+      border: 1px solid rgba(245, 204, 127, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    body.mode-paper .chapter-dots {
+      background: rgba(250, 243, 232, 0.82);
+      border-color: rgba(108, 87, 74, 0.22);
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: rgba(253, 246, 236, 0.28);
+      transition: all 0.35s var(--ease-soft);
+    }
+
+    body.mode-paper .dot-btn {
+      background: rgba(40, 29, 24, 0.2);
+    }
+
+    .dot-btn.active {
+      width: 24px;
+      background: var(--gold);
+    }
+
+    .dot-btn.visited:not(.active) {
+      background: rgba(229, 163, 67, 0.65);
+    }
+
+    .dot-btn:focus-visible,
+    button:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      color: var(--ink-light);
+      background: rgba(24, 18, 14, 0.58);
+      border: 1px solid rgba(245, 204, 127, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.35s ease;
+    }
+
+    body.mode-paper .sound-btn {
+      color: var(--ink-dark);
+      background: rgba(250, 243, 232, 0.86);
+      border-color: rgba(108, 87, 74, 0.24);
+    }
+
+    .sound-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .sound-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+    }
+
+    .sound-bars span {
+      display: block;
+      width: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .sound-btn.playing .sound-bars span:nth-child(1) { animation: barBounce 0.9s ease-in-out infinite; }
+    .sound-btn.playing .sound-bars span:nth-child(2) { animation: barBounce 0.7s ease-in-out 0.15s infinite; }
+    .sound-btn.playing .sound-bars span:nth-child(3) { animation: barBounce 1.05s ease-in-out 0.3s infinite; }
+
+    @keyframes barBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    /* Main Stage Container */
+    main {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-height: 100dvh;
+    }
+
+    .chapter {
+      display: none;
+      min-height: 100dvh;
+      width: 100%;
+      padding: 86px 20px max(48px, env(safe-area-inset-bottom));
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .chapter.active {
+      display: flex;
+      animation: chapterIn 0.78s var(--ease-soft) forwards;
+    }
+
+    @keyframes chapterIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .wrap-narrow {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    body.mode-paper .eyebrow {
+      color: var(--terracotta-deep);
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8.2vw, 4.3rem);
+      color: var(--ink-light);
+    }
+
+    h2 {
+      font-size: clamp(2.05rem, 6.2vw, 3.2rem);
+    }
+
+    .italic-accent {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold-soft);
+    }
+
+    body.mode-paper .italic-accent {
+      color: var(--terracotta-deep);
+    }
+
+    .handwritten {
+      font-family: var(--font-hand);
+      font-size: 1.45rem;
+      line-height: 1.3;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--ink-light-muted);
+    }
+
+    body.mode-paper .lead {
+      color: var(--ink-dark-muted);
+    }
+
+    /* Shared Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #21150c;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(229, 163, 67, 0.25);
+      transition: transform 0.25s var(--ease-soft), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(229, 163, 67, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-ink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: var(--ink-dark);
+      color: var(--paper-bg);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(40, 29, 24, 0.18);
+      transition: transform 0.25s var(--ease-soft), background-color 0.25s ease;
+    }
+
+    .btn-ink:hover {
+      background: var(--terracotta-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(253, 246, 236, 0.28);
+      background: transparent;
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    body.mode-paper .btn-ghost {
+      border-color: rgba(40, 29, 24, 0.24);
+      color: var(--ink-dark);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .subtle-rule {
+      width: 56px;
+      height: 1px;
+      background: rgba(229, 163, 67, 0.55);
+      margin: 18px auto;
+    }
+
+    body.mode-paper .subtle-rule {
+      background: rgba(163, 77, 49, 0.35);
+    }
+
+    /* ============ CHAPTER 1: INCOMING CALL ============ */
+    .call-stage {
+      text-align: center;
+      background: linear-gradient(175deg, rgba(44, 32, 24, 0.82) 0%, rgba(24, 18, 15, 0.92) 100%);
+      border: 1px solid rgba(245, 204, 127, 0.16);
+      border-radius: 32px;
+      padding: 46px 28px 40px;
+      box-shadow: var(--shadow-warm);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .call-status-line {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .avatar-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring-wrap::before,
+    .avatar-ring-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 204, 127, 0.45);
+      animation: callRipple 2.8s ease-out infinite;
+    }
+
+    .avatar-ring-wrap::after {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes callRipple {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.62); opacity: 0; }
+    }
+
+    .avatar-circle {
+      position: relative;
+      z-index: 2;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f5cc7f, #cf6f52 72%, #7e3d28 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fffaf0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .call-sub {
+      margin-top: 8px;
+      font-size: 0.96rem;
+      color: var(--ink-light-muted);
+    }
+
+    .call-meta {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(245, 204, 127, 0.14);
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      color: var(--gold-soft);
+    }
+
+    .call-action-row {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .call-pickup-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 290px;
+      padding: 16px 26px;
+      border: none;
+      border-radius: 999px;
+      background: #6f9468;
+      color: #fffdf7;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(72, 108, 65, 0.36);
+      transition: transform 0.25s var(--ease-soft), background 0.25s ease;
+    }
+
+    .call-pickup-btn:hover {
+      background: #7ea376;
+      transform: translateY(-2px);
+    }
+
+    .call-pickup-btn svg {
+      animation: phoneNudge 2.4s ease-in-out infinite;
+    }
+
+    @keyframes phoneNudge {
+      0%, 75%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(-14deg); }
+      86% { transform: rotate(12deg); }
+      92% { transform: rotate(-8deg); }
+    }
+
+    .call-hint {
+      font-size: 0.8rem;
+      color: rgba(216, 199, 180, 0.72);
+    }
+
+    .connected-banner {
+      display: none;
+      margin-top: 22px;
+      color: var(--gold-soft);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .call-stage.connected .call-action-row {
+      display: none;
+    }
+
+    .call-stage.connected .connected-banner {
+      display: block;
+      animation: chapterIn 0.45s var(--ease-soft) forwards;
+    }
+
+    .call-stage.connected .avatar-ring-wrap::before,
+    .call-stage.connected .avatar-ring-wrap::after {
+      border-color: rgba(126, 163, 118, 0.65);
+    }
+
+    /* ============ CHAPTER 2: NOV 2025 TIMELINE ============ */
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .counter-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: var(--paper-alt);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 22px 14px;
+      margin-bottom: 36px;
+      text-align: center;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--terracotta-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-label {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dark-muted);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 1.5px;
+      background: linear-gradient(to bottom, var(--terracotta), var(--gold), rgba(163, 77, 49, 0.25));
+    }
+
+    .t-item {
+      position: relative;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(108, 87, 74, 0.16);
+    }
+
+    .t-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .t-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--paper-bg);
+      border: 2.5px solid var(--terracotta);
+    }
+
+    .t-date {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+
+    .t-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 5px;
+    }
+
+    .t-body {
+      font-size: 0.96rem;
+      color: var(--ink-dark-muted);
+    }
+
+    /* ============ CHAPTER 3: COMFORT CALL DIALER ============ */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mood-btn {
+      text-align: left;
+      padding: 18px 18px;
+      border-radius: var(--radius-md);
+      background: #fffaf2;
+      border: 1px solid var(--paper-edge);
+      color: var(--ink-dark);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: transform 0.25s var(--ease-soft), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mood-btn:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(108, 87, 74, 0.12);
+    }
+
+    .mood-btn.selected {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: var(--paper-bg);
+      box-shadow: 0 14px 30px rgba(40, 29, 24, 0.22);
+    }
+
+    .mood-tag {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta-deep);
+      margin-bottom: 5px;
+    }
+
+    .mood-btn.selected .mood-tag {
+      color: var(--gold-soft);
+    }
+
+    .mood-label {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .effect-console {
+      background: #fffaf2;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-paper);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .console-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(108, 87, 74, 0.24);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-dark-muted);
+    }
+
+    .wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .wave span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--terracotta);
+      height: 5px;
+      opacity: 0.4;
+    }
+
+    .wave.active span {
+      opacity: 1;
+      animation: wavePulse 1s ease-in-out infinite;
+    }
+
+    .wave.active span:nth-child(2) { animation-delay: 0.12s; }
+    .wave.active span:nth-child(3) { animation-delay: 0.24s; }
+    .wave.active span:nth-child(4) { animation-delay: 0.36s; }
+    .wave.active span:nth-child(5) { animation-delay: 0.48s; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 4px; }
+      50% { height: 18px; }
+    }
+
+    .effect-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.38rem, 4.2vw, 1.75rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.42;
+      color: var(--ink-dark);
+      transition: opacity 0.35s ease;
+    }
+
+    .effect-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.85rem;
+      color: var(--ink-dark-muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(108, 87, 74, 0.14);
+    }
+
+    .effect-metrics strong {
+      color: var(--ink-dark);
+    }
+
+    .mood-progress {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.84rem;
+      color: var(--ink-dark-muted);
+    }
+
+    /* ============ CHAPTER 4: WAX-SEALED LETTER ============ */
+    .letter-shell {
+      position: relative;
+      width: 100%;
+    }
+
+    .letter-cover {
+      text-align: center;
+      background: linear-gradient(160deg, #efe1ca 0%, #e4d1b3 100%);
+      border: 1px solid #d4bc96;
+      border-radius: var(--radius-lg);
+      padding: 54px 26px;
+      box-shadow: var(--shadow-paper);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-soft), box-shadow 0.35s ease;
+    }
+
+    .letter-cover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 50px rgba(48, 30, 16, 0.18);
+    }
+
+    .wax-seal {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #d97a58, #9e4328 72%, #752e1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #faecd8;
+      box-shadow: 0 10px 22px rgba(117, 46, 26, 0.38), inset 0 2px 4px rgba(255, 224, 195, 0.35);
+      transition: transform 0.35s var(--ease-soft);
+    }
+
+    .letter-cover:hover .wax-seal {
+      transform: scale(1.06);
+    }
+
+    .letter-paper {
+      display: none;
+      background: #fffaf2;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 38px 28px 34px;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .letter-paper.open {
+      display: block;
+      animation: unfoldLetter 0.72s var(--ease-soft) forwards;
+      transform-origin: top center;
+    }
+
+    @keyframes unfoldLetter {
+      from { opacity: 0; transform: translateY(16px) scaleY(0.95); }
+      to { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
+    .letter-salutation {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--terracotta-deep);
+      margin-bottom: 18px;
+    }
+
+    .letter-body p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+    }
+
+    .letter-highlight {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--terracotta-deep);
+      padding: 16px 0 16px 18px;
+      border-left: 2.5px solid var(--gold);
+      margin: 22px 0;
+      line-height: 1.5;
+    }
+
+    .letter-sign {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(108, 87, 74, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .letter-sign .handwritten {
+      font-size: 2rem;
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .letter-sign small {
+      font-size: 0.8rem;
+      color: var(--ink-dark-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ============ CHAPTER 5: 5 DIYAS (2027 WISHES) ============ */
+    .diya-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 26px 0 28px;
+    }
+
+    .diya-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 108px;
+      padding: 18px 10px 16px;
+      border-radius: 20px;
+      background: rgba(42, 31, 24, 0.72);
+      border: 1px solid rgba(245, 204, 127, 0.16);
+      color: var(--ink-light-muted);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-soft), background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .diya-btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 204, 127, 0.45);
+    }
+
+    .diya-btn.lit {
+      background: rgba(62, 42, 26, 0.9);
+      border-color: rgba(245, 204, 127, 0.55);
+      color: var(--ink-light);
+      box-shadow: 0 12px 36px rgba(229, 163, 67, 0.22);
+    }
+
+    .diya-svg {
+      width: 56px;
+      height: 54px;
+      overflow: visible;
+    }
+
+    .diya-flame {
+      opacity: 0;
+      transform-origin: 28px 25px;
+      transform: scale(0.3);
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-soft);
+    }
+
+    .diya-btn.lit .diya-flame {
+      opacity: 1;
+      transform: scale(1);
+      animation: flameFlicker 1.9s ease-in-out infinite alternate;
+    }
+
+    .diya-glow {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .diya-btn.lit .diya-glow {
+      opacity: 1;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1, 0.96) rotate(-2deg); }
+      50% { transform: scale(1.04, 1.06) rotate(2deg); }
+      100% { transform: scale(0.97, 1.02) rotate(-1deg); }
+    }
+
+    .diya-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .wish-display {
+      text-align: center;
+      background: rgba(34, 25, 20, 0.78);
+      border: 1px solid rgba(245, 204, 127, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .wish-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    .wish-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 4vw, 1.7rem);
+      font-style: italic;
+      color: var(--ink-light);
+      line-height: 1.45;
+      max-width: 480px;
+    }
+
+    .wish-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .wish-row {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(253, 246, 236, 0.05);
+      border-left: 2px solid var(--gold);
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+      animation: chapterIn 0.45s var(--ease-soft) forwards;
+    }
+
+    .wish-row strong {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* ============ CHAPTER 6: COUNTDOWN & 2027 FINALE ============ */
+    .finale-center {
+      text-align: center;
+      padding: 20px 10px;
+      position: relative;
+      z-index: 6;
+    }
+
+    .countdown-num {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 22vw, 9.5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-soft);
+      letter-spacing: -0.03em;
+      text-shadow: 0 10px 40px rgba(229, 163, 67, 0.35);
+      transition: transform 0.35s var(--ease-soft), opacity 0.35s ease;
+    }
+
+    .finale-revealed {
+      display: none;
+    }
+
+    .finale-revealed.show {
+      display: block;
+      animation: chapterIn 0.9s var(--ease-soft) forwards;
+    }
+
+    .year-display {
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 17vw, 7.6rem);
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--gold-soft);
+      letter-spacing: 0.02em;
+      margin: 8px 0 16px;
+      text-shadow: 0 16px 48px rgba(229, 163, 67, 0.32);
+    }
+
+    .finale-tap-note {
+      display: inline-block;
+      margin-top: 22px;
+      font-family: var(--font-hand);
+      font-size: 1.45rem;
+      color: rgba(245, 204, 127, 0.88);
+    }
+
+    /* ============ CHAPTER 7: KEEPSAKE & REPLY ============ */
+    .keepsake-card {
+      background: linear-gradient(165deg, #241b16 0%, #17110e 100%);
+      border: 1px solid rgba(245, 204, 127, 0.28);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      color: var(--ink-light);
+      box-shadow: var(--shadow-warm);
+      margin-bottom: 26px;
+    }
+
+    .keepsake-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .keepsake-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 7vw, 3rem);
+      color: var(--ink-light);
+      line-height: 1.1;
+    }
+
+    .keepsake-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.28rem;
+      color: #f3e4d0;
+      margin: 18px auto;
+      max-width: 440px;
+      line-height: 1.5;
+    }
+
+    .keepsake-foot {
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      opacity: 0.88;
+    }
+
+    .reply-panel {
+      background: #fffaf2;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-paper);
+      color: var(--ink-dark);
+    }
+
+    .reply-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .reply-panel > p {
+      font-size: 0.9rem;
+      color: var(--ink-dark-muted);
+      margin-bottom: 16px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .reply-chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--paper-edge);
+      background: var(--paper-bg);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reply-chip:hover {
+      border-color: var(--terracotta);
+    }
+
+    .reply-chip.active {
+      background: var(--terracotta-deep);
+      border-color: var(--terracotta-deep);
+      color: #fffaf2;
+    }
+
+    .reply-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--paper-edge);
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      resize: vertical;
+      min-height: 76px;
+      margin-bottom: 16px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-stack button {
+      flex: 1 1 200px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #241b16;
+      color: #fdf6ec;
+      border: 1px solid rgba(245, 204, 127, 0.35);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s var(--ease-soft);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .mood-grid {
+        grid-template-columns: 1fr;
+      }
+      .counter-strip {
+        gap: 6px;
+        padding: 18px 8px;
+      }
+      .call-stage {
+        padding: 38px 20px 34px;
+      }
+      .diya-btn {
+        width: calc(33.33% - 10px);
+        min-width: 88px;
+        padding: 14px 6px 12px;
+      }
+      .letter-paper {
+        padding: 30px 20px 26px;
+      }
+      .chapter {
+        padding-top: 78px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="top-bar">
+    <nav class="chapter-dots" aria-label="Story chapters">
+      <button type="button" class="dot-btn active" data-goto="0" aria-label="Incoming call"></button>
+      <button type="button" class="dot-btn" data-goto="1" aria-label="Nov 2025 journey"></button>
+      <button type="button" class="dot-btn" data-goto="2" aria-label="Comfort call effect"></button>
+      <button type="button" class="dot-btn" data-goto="3" aria-label="Letter for Komu"></button>
+      <button type="button" class="dot-btn" data-goto="4" aria-label="Five 2027 wishes"></button>
+      <button type="button" class="dot-btn" data-goto="5" aria-label="Happy New Year 2027"></button>
+      <button type="button" class="dot-btn" data-goto="6" aria-label="Keepsake and reply"></button>
+    </nav>
+
+    <button type="button" id="sound-toggle" class="sound-btn" aria-label="Toggle music">
+      <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="sound-label">Music Off</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- CHAPTER 0: INCOMING CALL -->
+    <section id="ch-0" class="chapter active" data-mode="dusk">
+      <div class="wrap-narrow">
+        <div id="call-stage" class="call-stage">
+          <div class="call-status-line" id="call-status-text">New Year Eve &bull; 31 Dec 2026</div>
+          <div class="avatar-ring-wrap" aria-hidden="true">
+            <div class="avatar-circle" id="avatar-initial">K</div>
+          </div>
+          <h1><span id="hero-name">Komu</span></h1>
+          <p class="call-sub"><span id="hero-full">Komal</span> &bull; Meri Chosen Sister</p>
+          <p class="call-meta">&ldquo;Jab bhi kuch theek na lage, bas ek call...&rdquo;</p>
+
+          <div class="call-action-row">
+            <button type="button" id="btn-pickup" class="call-pickup-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Call Pick Karo, <span data-name>Komu</span>
+            </button>
+            <span class="call-hint">Sound on rakhna agar ho sake &bull; Ek chhota sa surprise hai</span>
+          </div>
+
+          <div class="connected-banner" id="connected-banner">
+            <p>Connected &bull; <span id="call-timer">00:01</span> &mdash; Ab suno kya kehna tha...</p>
+            <button type="button" class="btn-primary" data-goto="1" style="margin-top: 16px; padding: 11px 24px; font-size: 0.86rem;">
+              Aage Dekho &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: NOV 2025 JOURNEY -->
+    <section id="ch-1" class="chapter" data-mode="paper">
+      <div class="wrap">
+        <div class="chapter-header">
+          <span class="eyebrow">Nov 2025 Se Ab Tak</span>
+          <h2>Kuch rishte <span class="italic-accent">khoon se nahi</span>, dil se bante hain</h2>
+          <div class="subtle-rule"></div>
+          <p class="lead">Jab humne November 2025 mein baat karna shuru kiya tha, tab bilkul andaaza nahi tha ki tu itni jaldi meri sabse khaas behen ban jayegi.</p>
+        </div>
+
+        <div class="counter-strip" aria-label="Time since November 2025">
+          <div>
+            <div class="counter-num" id="stat-days">425</div>
+            <div class="counter-label">Din Saath</div>
+          </div>
+          <div>
+            <div class="counter-num" id="stat-hours">10,200+</div>
+            <div class="counter-label">Ghante Yaadein</div>
+          </div>
+          <div>
+            <div class="counter-num">&infin;</div>
+            <div class="counter-label">Sukoon Wali Baatein</div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="t-item">
+            <div class="t-date">November 2025</div>
+            <h3 class="t-title">Shuruaat ek simple si baat se hui</h3>
+            <p class="t-body">Pata nahi kab aur kaise, par dhire-dhire tu sirf ek dost nahi rahi. Tu meri life ka sabse safe aur apna-sa hissa ban gayi.</p>
+          </article>
+          <article class="t-item">
+            <div class="t-date">Har Mushkil Din</div>
+            <h3 class="t-title">Jab dimaag thak jata tha</h3>
+            <p class="t-body">Jab kuch theek nahi lagta tha, bas tera naam dial karta tha. Tu har problem solve na bhi kare, par tujhse baat karke hi mann halka ho jata tha.</p>
+          </article>
+          <article class="t-item">
+            <div class="t-date">Har Khushi Ka Din</div>
+            <h3 class="t-title">Sagi behen se bilkul kam nahi</h3>
+            <p class="t-body">Maani hui behen hai tu meri, khoon se nahi — par dil aur ehsaas se meri sagi behen se zara si bhi kam nahi hai.</p>
+          </article>
+          <article class="t-item">
+            <div class="t-date">31 Dec 2026 &rarr; 2027</div>
+            <h3 class="t-title">Naya saal, wahi banda aur wahi respect</h3>
+            <p class="t-body">Calendars badalte rahenge, par meri life mein teri jagah hamesha wahi rahegi &mdash; sabse alag, sabse khaas.</p>
+          </article>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn-ghost" data-goto="0">Peeche</button>
+          <button type="button" class="btn-ink" data-goto="2">Aage Dekho &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: THE COMFORT CALL EFFECT -->
+    <section id="ch-2" class="chapter" data-mode="paper">
+      <div class="wrap">
+        <div class="chapter-header">
+          <span class="eyebrow">The Komu Effect</span>
+          <h2>Jo tu <span class="italic-accent">bina kuch solve kiye</span> kar deti hai</h2>
+          <div class="subtle-rule"></div>
+          <p class="lead">Koi bhi situation tap karke dekh — har baar mera call tujhpe hi kyun aake rukta hai.</p>
+        </div>
+
+        <div class="mood-grid" role="group" aria-label="Choose a moment">
+          <button type="button" class="mood-btn" data-mood="heavy">
+            <span class="mood-tag">Call #01</span>
+            <span class="mood-label">Jab mann bohot bhaari ho</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="alone">
+            <span class="mood-tag">Call #02</span>
+            <span class="mood-label">Jab lage koi samajh nahi raha</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="tangled">
+            <span class="mood-tag">Call #03</span>
+            <span class="mood-label">Jab sab kuch ulajh sa jaye</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="happy">
+            <span class="mood-tag">Call #04</span>
+            <span class="mood-label">Jab bas achi khabar deni ho</span>
+          </button>
+        </div>
+
+        <div class="effect-console" aria-live="polite">
+          <div class="console-top">
+            <span id="console-status">Ek call tap karo, <span data-name>Komu</span>...</span>
+            <div class="wave" id="audio-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <p class="effect-quote" id="effect-quote">
+            &ldquo;Tu har problem ka solution na bhi ban paye, par tere saath 10 minute baat karke hi saara bhaar utar jata hai.&rdquo;
+          </p>
+          <div class="effect-metrics" id="effect-metrics">
+            <span><strong>Problem:</strong> Shayad wahin hai</span>
+            <span><strong>Dil ka haal:</strong> Bas tera call chahiye</span>
+          </div>
+        </div>
+
+        <p class="mood-progress" id="mood-progress">0 / 4 calls sune &bull; Ek-ek karke tap karo</p>
+
+        <div class="nav-footer">
+          <button type="button" class="btn-ghost" data-goto="1">Peeche</button>
+          <button type="button" class="btn-ink" data-goto="3">Chitthi Kholo &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: WAX-SEALED LETTER -->
+    <section id="ch-3" class="chapter" data-mode="paper">
+      <div class="wrap-narrow">
+        <div class="chapter-header">
+          <span class="eyebrow">Dil Ki Baat</span>
+          <h2>Words kam pad jate hain, <span class="italic-accent">par koshish ki hai</span></h2>
+        </div>
+
+        <div class="letter-shell">
+          <div id="letter-cover" class="letter-cover" role="button" tabindex="0" aria-label="Open sealed letter for Komu">
+            <div class="wax-seal" id="seal-initial">K</div>
+            <p class="handwritten" style="font-size: 2rem; color: #462e21;">Sirf <span data-name>Komu</span> ke liye</p>
+            <p style="font-size: 0.9rem; color: #6c574a; margin-top: 8px;">Wax seal par tap karo aur chitthi kholo</p>
+          </div>
+
+          <article id="letter-paper" class="letter-paper">
+            <div class="letter-salutation">Dear <span data-name>Komu</span>,</div>
+            <div class="letter-body">
+              <p>Sach bolu toh main itna acha nahi hoon apni feelings words mein samjhane mein. Par aaj 2026 khatam ho raha hai aur main chahta hoon ki tujhe itna zaroor pata ho ki tu mere liye kitni special hai.</p>
+
+              <p>Khoon ka rishta nahi hai humara, maani hui behen hai tu meri &mdash; par dil se bol raha hoon, maine tujhe kabhi apni sagi behen se kam nahi samjha, aur na kabhi samjhunga.</p>
+
+              <blockquote class="letter-highlight">
+                November 2025 se ab tak, mere har dukh-sukh mein tu sath rahi hai. Shayad tujhe khud idea nahi ki tera ek call sunke mera mann kitna halka ho jata hai.
+              </blockquote>
+
+              <p>Main yeh expect nahi karta ki tu meri har problem theek kar de. Mujhe bas woh apnapan chahiye hota hai jo bina kuch bole tere saath baat karke mil jata hai. Tu woh insan hai jise main bina soche call kar sakta hoon.</p>
+
+              <p>2027 mein mere liye sabse badi dua yehi hai ki tujhe woh saari khushiyan, sukoon aur care mile jo tu bina maange doosron ko deti hai. Aur agar kabhi tera mann bhaari ho, toh yaad rakhna &mdash; ek call door tera bhai hamesha khada hai.</p>
+            </div>
+            <div class="letter-sign">
+              <span class="handwritten">&mdash; Hamesha tera bhai, <span data-from>Samyak</span></span>
+              <small>Nov 2025 &bull; Forever</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn-ghost" data-goto="2">Peeche</button>
+          <button type="button" class="btn-ink" id="btn-after-letter" data-goto="4">5 Duayein Jalao &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: 5 DIYAS FOR 2027 -->
+    <section id="ch-4" class="chapter" data-mode="dusk">
+      <div class="wrap">
+        <div class="chapter-header">
+          <span class="eyebrow">2027 Ki Roshni</span>
+          <h2><span class="italic-accent">5 Diye</span>, tere aane wale saal ke liye</h2>
+          <div class="subtle-rule"></div>
+          <p class="lead">Ek-ek karke saare diye tap karo aur 2027 ke liye meri duayein padho.</p>
+        </div>
+
+        <div class="diya-shelf" id="diya-shelf" role="group" aria-label="Five blessing lamps"></div>
+
+        <div class="wish-display" aria-live="polite">
+          <span class="wish-count" id="wish-count">0 / 5 Diye Roshan</span>
+          <p class="wish-text" id="wish-text">&ldquo;Pehle diye par tap karo, <span data-name>Komu</span>.&rdquo;</p>
+          <div class="wish-list" id="wish-list"></div>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn-ghost" data-goto="3">Peeche</button>
+          <button type="button" class="btn-primary" id="btn-to-countdown" data-goto="5">2027 Ka Swagat Karo &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: COUNTDOWN & FIREWORKS -->
+    <section id="ch-5" class="chapter" data-mode="dusk">
+      <div class="wrap-narrow finale-center">
+        <div id="countdown-box">
+          <span class="eyebrow">Midnight Arrival</span>
+          <div class="countdown-num" id="countdown-num">3</div>
+          <p class="lead" style="margin-top: 14px;">Saans lo, muskurado...</p>
+          <button type="button" id="btn-start-countdown" class="btn-primary" style="margin-top: 26px;">
+            2027 Shuru Karo
+          </button>
+        </div>
+
+        <div id="finale-revealed" class="finale-revealed">
+          <span class="eyebrow">Happy New Year</span>
+          <div class="year-display">2027</div>
+          <h2 style="color: #fdf6ec; font-size: clamp(1.9rem, 6vw, 2.7rem);">
+            Naya Saal Mubarak, <span class="italic-accent" data-name>Komu</span>
+          </h2>
+          <div class="subtle-rule"></div>
+          <p class="lead" style="max-width: 440px; margin: 0 auto;">
+            Shukriya mere 2025 aur 2026 ko itna halka aur khaas banane ke liye. Dua hai 2027 tere chehre ki hasi ko aur bhi gehra kar de.
+          </p>
+          <span class="finale-tap-note">Screen par kahin bhi tap karo fireworks ke liye!</span>
+
+          <div class="nav-footer">
+            <button type="button" class="btn-ghost" id="btn-more-fireworks">Aur Sparklers</button>
+            <button type="button" class="btn-primary" data-goto="6">Apna Keepsake Lo &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: KEEPSAKE & REPLY -->
+    <section id="ch-6" class="chapter" data-mode="paper">
+      <div class="wrap-narrow">
+        <div class="chapter-header" style="margin-bottom: 24px;">
+          <span class="eyebrow">Hamesha Ke Liye</span>
+          <h2>Ek chhota sa <span class="italic-accent">Keepsake Card</span></h2>
+        </div>
+
+        <div class="keepsake-card">
+          <div class="keepsake-badge">New Year 2027 &bull; Chosen Family</div>
+          <div class="keepsake-title"><span data-name>Komu</span> &amp; <span data-from>Samyak</span></div>
+          <div class="subtle-rule"></div>
+          <p class="keepsake-quote">
+            &ldquo;Khoon ka rishta nahi hai, par dil se sagi behen se kam nahi. Nov 2025 se ab tak &mdash; mera sabse safe call.&rdquo;
+          </p>
+          <div class="keepsake-foot"><span id="card-days">425+</span> Days &bull; Forever To Go</div>
+        </div>
+
+        <div class="reply-panel">
+          <h3>Apne bhai ko ek reply bhejo</h3>
+          <p>Jo dil mein aaye woh choose karo ya likh do.</p>
+          <div class="chip-row" role="group" aria-label="Quick replies">
+            <button type="button" class="reply-chip active" data-msg="Rula diya pagal! Happy New Year 2027 bhai!">Rula diya pagal!</button>
+            <button type="button" class="reply-chip" data-msg="Aww thank you bhai! Hamesha tere sath hoon.">Thank you bhai</button>
+            <button type="button" class="reply-chip" data-msg="Aaj call karti hoon! Happy New Year 2027!">Call karti hoon</button>
+            <button type="button" class="reply-chip" data-msg="Tu bhi mera sabse best bhai hai! 2027 mein aur dher saari baatein.">Hamesha sath hoon</button>
+          </div>
+          <textarea id="reply-note" class="reply-input" placeholder="Apni taraf se kuch aur likhna ho toh... (optional)"></textarea>
+          <div class="action-stack">
+            <button type="button" id="btn-download-card" class="btn-ink">Download Card (PNG)</button>
+            <button type="button" id="btn-send-reply" class="btn-primary">WhatsApp Par Bhejo</button>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn-ghost" data-goto="0">Phir Se Dekho</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // ---- Personalization via URL Query Params ----
+      const params = new URLSearchParams(window.location.search);
+      const sisName = (params.get('name') || 'Komu').trim().slice(0, 24);
+      const sisFull = (params.get('full') || 'Komal').trim().slice(0, 32);
+      const fromName = (params.get('from') || 'Samyak').trim().slice(0, 24);
+      const sinceParam = params.get('since') || '2025-11-01';
+      const waNumber = (params.get('wa') || '').replace(/\D/g, '');
+      const musicUrl = params.get('music') || 'music.mp3';
+      const musicStart = Math.max(0, Number(params.get('start') || 0) || 0);
+
+      // Apply personalized names
+      document.title = `Happy New Year 2027, ${sisName}`;
+      document.getElementById('hero-name').textContent = sisName;
+      document.getElementById('hero-full').textContent = sisFull;
+      document.getElementById('avatar-initial').textContent = sisName.charAt(0).toUpperCase();
+      document.getElementById('seal-initial').textContent = sisName.charAt(0).toUpperCase();
+      document.querySelectorAll('[data-name]').forEach(el => { el.textContent = sisName; });
+      document.querySelectorAll('[data-from]').forEach(el => { el.textContent = fromName; });
+
+      // Calculate days since Nov 2025 (safe parsing)
+      const parsedStart = new Date(sinceParam + 'T00:00:00');
+      const startDate = Number.isNaN(parsedStart.getTime()) ? new Date('2025-11-01T00:00:00') : parsedStart;
+      const now = new Date();
+      const diffMs = Math.max(0, now - startDate);
+      const daysSince = Math.max(1, Math.floor(diffMs / 86400000));
+      const hoursSince = Math.floor(diffMs / 3600000);
+      document.getElementById('stat-days').textContent = daysSince.toLocaleString('en-IN');
+      document.getElementById('stat-hours').textContent = `${hoursSince.toLocaleString('en-IN')}+`;
+      document.getElementById('card-days').textContent = `${daysSince}+`;
+
+      // ---- Toast Helper ----
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // ---- Audio Engine: music.mp3 with warm Kalimba Web Audio fallback ----
+      let audioCtx = null;
+      let isPlaying = false;
+      let musicMode = 'synth'; // 'mp3' | 'synth'
+      let mp3Audio = null;
+      let synthTimer = null;
+      let masterGain = null;
+      const soundBtn = document.getElementById('sound-toggle');
+      const soundLabel = document.getElementById('sound-label');
+
+      function updateSoundUI() {
+        soundBtn.classList.toggle('playing', isPlaying);
+        soundLabel.textContent = isPlaying ? 'Music On' : 'Music Off';
+      }
+
+      function ensureCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.22;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playChime(freq, dur = 1.6, vol = 0.22) {
+        const ctx = ensureCtx();
+        if (!ctx || !masterGain) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        over.type = 'triangle';
+        over.frequency.setValueAtTime(freq * 2, t);
+        const overGain = ctx.createGain();
+        overGain.gain.value = 0.09;
+
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        osc.connect(g);
+        over.connect(overGain);
+        overGain.connect(g);
+        g.connect(masterGain);
+
+        osc.start(t);
+        over.start(t);
+        osc.stop(t + dur + 0.05);
+        over.stop(t + dur + 0.05);
+      }
+
+      // Warm cozy evening pentatonic chord progression
+      const melodySeq = [
+        [261.63, 329.63, 392.00], // C
+        [493.88], [392.00], [329.63],
+        [220.00, 261.63, 329.63], // Am
+        [392.00], [329.63], [293.66],
+        [174.61, 261.63, 349.23], // Fmaj7-ish
+        [329.63], [392.00], [440.00],
+        [196.00, 293.66, 392.00], // G
+        [329.63], [293.66], [246.94]
+      ];
+      let noteIdx = 0;
+
+      function startSynthLoop() {
+        stopSynthLoop();
+        ensureCtx();
+        const step = () => {
+          if (!isPlaying || musicMode !== 'synth') return;
+          const chord = melodySeq[noteIdx % melodySeq.length];
+          chord.forEach((f, i) => {
+            setTimeout(() => {
+              if (isPlaying) playChime(f, chord.length > 1 ? 2.4 : 1.5, chord.length > 1 ? 0.14 : 0.11);
+            }, i * 55);
+          });
+          noteIdx++;
+        };
+        step();
+        synthTimer = setInterval(step, 920);
+      }
+
+      function stopSynthLoop() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+      }
+
+      function startMusic() {
+        if (isPlaying) return;
+        isPlaying = true;
+        updateSoundUI();
+
+        if (!mp3Audio) {
+          try {
+            const candidate = new Audio();
+            candidate.src = musicUrl;
+            candidate.loop = true;
+            candidate.preload = 'auto';
+            candidate.volume = 0;
+            mp3Audio = candidate;
+
+            candidate.addEventListener('error', () => {
+              musicMode = 'synth';
+              if (isPlaying && !synthTimer) startSynthLoop();
+            }, { once: true });
+
+            candidate.addEventListener('canplay', () => {
+              if (musicStart > 0 && candidate.currentTime < musicStart) {
+                try { candidate.currentTime = musicStart; } catch (_) {}
+              }
+            }, { once: true });
+
+            const p = candidate.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => {
+                stopSynthLoop();
+                musicMode = 'mp3';
+                let v = 0;
+                const fade = setInterval(() => {
+                  v = Math.min(0.7, v + 0.05);
+                  candidate.volume = v;
+                  if (v >= 0.7 || !isPlaying) clearInterval(fade);
+                }, 110);
+              }).catch(() => {
+                musicMode = 'synth';
+                if (isPlaying && !synthTimer) startSynthLoop();
+              });
+            } else {
+              musicMode = 'synth';
+              startSynthLoop();
+            }
+          } catch (_) {
+            musicMode = 'synth';
+            startSynthLoop();
+          }
+        } else if (musicMode === 'mp3') {
+          stopSynthLoop();
+          mp3Audio.play().catch(() => {
+            musicMode = 'synth';
+            if (isPlaying && !synthTimer) startSynthLoop();
+          });
+        } else {
+          startSynthLoop();
+        }
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        stopSynthLoop();
+        if (mp3Audio) {
+          try { mp3Audio.pause(); } catch (_) {}
+        }
+        updateSoundUI();
+      }
+
+      soundBtn.addEventListener('click', () => {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      });
+
+      // ---- Chapter Navigation ----
+      const chapters = Array.from(document.querySelectorAll('.chapter'));
+      const dotBtns = Array.from(document.querySelectorAll('.dot-btn'));
+      let currentIdx = 0;
+      const visited = new Set([0]);
+      let fireworksActive = false;
+
+      function goTo(index) {
+        if (index < 0 || index >= chapters.length) return;
+        currentIdx = index;
+        visited.add(index);
+
+        chapters.forEach((ch, i) => {
+          ch.classList.toggle('active', i === index);
+        });
+        dotBtns.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+          dot.classList.toggle('visited', visited.has(i));
+        });
+
+        const mode = chapters[index].dataset.mode || 'dusk';
+        document.body.classList.toggle('mode-paper', mode === 'paper');
+
+        fireworksActive = (index === 5 && finaleUnlocked);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-goto'));
+          goTo(target);
+        });
+      });
+
+      // ---- Chapter 0: Incoming Call ----
+      const callStage = document.getElementById('call-stage');
+      const pickupBtn = document.getElementById('btn-pickup');
+      const callTimerEl = document.getElementById('call-timer');
+      let callSeconds = 0;
+      let callInterval = null;
+
+      pickupBtn.addEventListener('click', () => {
+        if (callStage.classList.contains('connected')) return;
+        callStage.classList.add('connected');
+        document.getElementById('call-status-text').textContent = 'On Call • Safe Space Active';
+        startMusic();
+        playChime(523.25, 1.2, 0.25);
+        setTimeout(() => playChime(659.25, 1.4, 0.22), 140);
+
+        callSeconds = 1;
+        callInterval = setInterval(() => {
+          callSeconds++;
+          const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+          const s = String(callSeconds % 60).padStart(2, '0');
+          callTimerEl.textContent = `${m}:${s}`;
+        }, 1000);
+
+        setTimeout(() => {
+          goTo(1);
+        }, 1500);
+      });
+
+      // ---- Chapter 2: Comfort Call Dialer ----
+      const moodData = {
+        heavy: {
+          status: 'Call #01 • Late Night Venting',
+          quote: '“Problem kal bhi wahi hogi shayad, par tere ‘haan bol, kya hua?’ ke baad saara load aadha lagta hai.”',
+          problem: 'Still pending',
+          heart: '10x halka ho gaya'
+        },
+        alone: {
+          status: 'Call #02 • Zero Judgement Zone',
+          quote: '“Duniya ko samjhana mushkil hota hai — par tujhe aadhi baat bolu aur tu bina judge kiye poori feel samajh jati hai.”',
+          problem: 'Overthinking on pause',
+          heart: 'Koi toh apna hai'
+        },
+        tangled: {
+          status: 'Call #03 • Calm In The Chaos',
+          quote: '“Jab dimaag mein 100 tabs khule hote hain, teri awaaz ek hi line mein sab shaant kar deti hai.”',
+          problem: 'Clarity thodi wapas',
+          heart: 'Bilkul safe feel'
+        },
+        happy: {
+          status: 'Call #04 • Good News Alert',
+          quote: '“Sirf bure waqt mein nahi — jab koi chhoti si khushi bhi milti hai, sabse pehle tujhe hi call karne ka mann karta hai.”',
+          problem: 'Zero tension',
+          heart: 'Khushi doubled!'
+        }
+      };
+
+      const seenMoods = new Set();
+      const moodBtns = document.querySelectorAll('.mood-btn');
+      const consoleStatus = document.getElementById('console-status');
+      const effectQuote = document.getElementById('effect-quote');
+      const effectMetrics = document.getElementById('effect-metrics');
+      const audioWave = document.getElementById('audio-wave');
+      const moodProgress = document.getElementById('mood-progress');
+
+      moodBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.mood;
+          const info = moodData[key];
+          if (!info) return;
+
+          moodBtns.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          seenMoods.add(key);
+
+          if (isPlaying) playChime(392 + seenMoods.size * 55, 0.9, 0.16);
+          audioWave.classList.add('active');
+          consoleStatus.textContent = info.status;
+          effectQuote.textContent = info.quote;
+          effectMetrics.innerHTML = `<span><strong>Problem:</strong> ${info.problem}</span><span><strong>Dil ka haal:</strong> ${info.heart}</span>`;
+          moodProgress.textContent = seenMoods.size >= 4
+            ? `4 / 4 calls sune — Dekha? Tu literally mera comfort call hai, ${sisName}.`
+            : `${seenMoods.size} / 4 calls sune • Aur tap karke dekho`;
+        });
+      });
+
+      // ---- Chapter 3: Wax-Sealed Letter ----
+      const letterCover = document.getElementById('letter-cover');
+      const letterPaper = document.getElementById('letter-paper');
+      function openLetter() {
+        letterCover.style.display = 'none';
+        letterPaper.classList.add('open');
+        if (isPlaying) {
+          playChime(523.25, 1.5, 0.18);
+          setTimeout(() => playChime(659.25, 1.8, 0.15), 180);
+        }
+      }
+      letterCover.addEventListener('click', openLetter);
+      letterCover.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLetter();
+        }
+      });
+
+      // ---- Chapter 4: 5 Diyas ----
+      const wishes = [
+        { name: 'Sukoon', text: '2027 mein tere dil ko wohi shanti aur sukoon mile jo tu apni baaton se doosron ko deti hai.' },
+        { name: 'Muskaan', text: 'Teri hasi bilkul effortless, asli aur roz wali rahe — koi tension use chheen na paye.' },
+        { name: 'Sapne', text: 'Jo bhi tu chupchaap mehnat karke paana chahti hai, uparwala kare woh sab tera ho.' },
+        { name: 'Sahi Log', text: 'Jaise tu mere har dukh-sukh mein khadi rehti hai, waise hi tere liye bhi hamesha koi bina maange khada rahe.' },
+        { name: 'Vaada', text: 'Jab bhi tujhe lage kuch theek nahi chal raha, ek call maarna — tera bhai hamesha yahin milega.' }
+      ];
+
+      const shelf = document.getElementById('diya-shelf');
+      const wishCountEl = document.getElementById('wish-count');
+      const wishTextEl = document.getElementById('wish-text');
+      const wishListEl = document.getElementById('wish-list');
+      const litSet = new Set();
+
+      wishes.forEach((w, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'diya-btn';
+        btn.id = `diya-${idx}`;
+        btn.setAttribute('aria-label', `Light diya for ${w.name}`);
+        btn.innerHTML = `
+          <svg class="diya-svg" viewBox="0 0 56 54" aria-hidden="true">
+            <circle class="diya-glow" cx="28" cy="20" r="19" fill="url(#glowGrad-${idx})" />
+            <defs>
+              <radialGradient id="glowGrad-${idx}">
+                <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.72"/>
+                <stop offset="55%" stop-color="#e5a343" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#e5a343" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="diya-flame">
+              <path d="M28 8 C23 16, 22 22, 28 28 C34 22, 33 16, 28 8 Z" fill="#f7b74a"/>
+              <path d="M28 15 C25.5 19.5, 25 23, 28 26.5 C31 23, 30.5 19.5, 28 15 Z" fill="#fff4d1"/>
+            </g>
+            <path d="M8 31 Q28 38 48 31 Q45 46 28 47 Q11 46 8 31 Z" fill="#9a5031"/>
+            <path d="M8 31 Q28 38 48 31 Q44 26 28 27 Q12 26 8 31 Z" fill="#be6d47"/>
+            <ellipse cx="28" cy="30.5" rx="14" ry="3.4" fill="#592817"/>
+          </svg>
+          <span class="diya-name">${w.name}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          const isNew = !litSet.has(idx);
+          litSet.add(idx);
+          btn.classList.add('lit');
+          wishTextEl.textContent = `“${w.text}”`;
+
+          if (isNew) {
+            if (isPlaying) playChime(392 + idx * 65, 1.8, 0.2);
+            const rect = btn.getBoundingClientRect();
+            spawnSparkBurst(rect.left + rect.width / 2, rect.top + rect.height / 3, 22);
+            const row = document.createElement('div');
+            row.className = 'wish-row';
+            row.innerHTML = `<strong>${w.name}:</strong> ${w.text}`;
+            wishListEl.appendChild(row);
+          }
+
+          wishCountEl.textContent = litSet.size === 5
+            ? '5 / 5 Diye Roshan — 2027 Taiyaar Hai!'
+            : `${litSet.size} / 5 Diye Roshan`;
+        });
+
+        shelf.appendChild(btn);
+      });
+
+      // ---- Chapter 5: Countdown & Golden Fireworks ----
+      let finaleUnlocked = false;
+      const countdownBox = document.getElementById('countdown-box');
+      const countdownNum = document.getElementById('countdown-num');
+      const startCountdownBtn = document.getElementById('btn-start-countdown');
+      const finaleRevealed = document.getElementById('finale-revealed');
+
+      startCountdownBtn.addEventListener('click', () => {
+        startCountdownBtn.disabled = true;
+        startCountdownBtn.style.opacity = '0.5';
+        let count = 3;
+        countdownNum.textContent = count;
+        if (isPlaying) playChime(392, 0.9, 0.24);
+
+        const timer = setInterval(() => {
+          count--;
+          if (count > 0) {
+            countdownNum.textContent = count;
+            countdownNum.style.transform = 'scale(1.12)';
+            setTimeout(() => { countdownNum.style.transform = 'scale(1)'; }, 220);
+            if (isPlaying) playChime(count === 2 ? 440 : 493.88, 0.9, 0.24);
+          } else {
+            clearInterval(timer);
+            finaleUnlocked = true;
+            fireworksActive = true;
+            countdownBox.style.display = 'none';
+            finaleRevealed.classList.add('show');
+            if (isPlaying) {
+              playChime(523.25, 2.2, 0.26);
+              setTimeout(() => playChime(659.25, 2.4, 0.22), 140);
+              setTimeout(() => playChime(783.99, 2.6, 0.22), 280);
+            }
+            launchFireworkSalvo();
+          }
+        }, 900);
+      });
+
+      document.getElementById('btn-more-fireworks').addEventListener('click', e => {
+        e.stopPropagation();
+        launchFireworkSalvo();
+      });
+
+      // Tap anywhere on finale chapter to spawn sparklers
+      document.getElementById('ch-5').addEventListener('click', e => {
+        if (!finaleUnlocked) return;
+        if (e.target.closest('button')) return;
+        spawnFirework(e.clientX, e.clientY);
+        if (isPlaying) playChime(523 + Math.random() * 260, 0.8, 0.1);
+      });
+
+      // ---- Chapter 6: Reply & PNG Keepsake Card ----
+      let selectedReply = 'Rula diya pagal! Happy New Year 2027 bhai!';
+      document.querySelectorAll('.reply-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.reply-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          selectedReply = chip.dataset.msg;
+        });
+      });
+
+      document.getElementById('btn-send-reply').addEventListener('click', () => {
+        const extra = document.getElementById('reply-note').value.trim();
+        const finalMsg = extra ? `${selectedReply}\n\n${extra}` : selectedReply;
+
+        if (waNumber) {
+          const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(finalMsg)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+          showToast('WhatsApp khul raha hai...');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(finalMsg).then(() => {
+            showToast('Reply copy ho gaya — bhai ko WhatsApp pe bhej do!');
+          }).catch(() => {
+            showToast('Message ready: ' + selectedReply);
+          });
+        } else {
+          showToast('Copy karke bhai ko bhej do!');
+        }
+      });
+
+      document.getElementById('btn-download-card').addEventListener('click', () => {
+        const c = document.createElement('canvas');
+        c.width = 1080;
+        c.height = 1350;
+        const ctx = c.getContext('2d');
+
+        // Background twilight gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, 1350);
+        grad.addColorStop(0, '#1e1713');
+        grad.addColorStop(0.55, '#17120e');
+        grad.addColorStop(1, '#261a13');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // Warm ambient bokeh glow
+        const rad = ctx.createRadialGradient(540, 420, 40, 540, 420, 520);
+        rad.addColorStop(0, 'rgba(229,163,67,0.22)');
+        rad.addColorStop(1, 'rgba(229,163,67,0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // Subtle fairy lights
+        const lights = [
+          [140, 160, 4], [270, 120, 3], [810, 140, 4], [930, 210, 3],
+          [190, 1140, 3], [890, 1080, 4], [760, 300, 2.5], [320, 260, 2.5],
+          [130, 620, 2.5], [950, 660, 2.5], [420, 1180, 2.5], [680, 1160, 2.5]
+        ];
+        lights.forEach(([lx, ly, lr]) => {
+          const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr * 7);
+          lg.addColorStop(0, 'rgba(255,220,145,0.85)');
+          lg.addColorStop(1, 'rgba(229,163,67,0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(lx, ly, lr * 7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Double hairline frame
+        ctx.strokeStyle = 'rgba(245,204,127,0.34)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(56, 56, 968, 1238);
+        ctx.strokeStyle = 'rgba(245,204,127,0.14)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(72, 72, 936, 1206);
+
+        ctx.textAlign = 'center';
+
+        // Header eyebrow
+        ctx.fillStyle = '#f5cc7f';
+        ctx.font = '600 24px "Segoe UI", system-ui, sans-serif';
+        ctx.fillText('HAPPY NEW YEAR 2027', 540, 195);
+
+        // Big Title
+        ctx.fillStyle = '#fdf6ec';
+        ctx.font = '600 132px Georgia, serif';
+        ctx.fillText(sisName, 540, 425);
+
+        ctx.fillStyle = '#d8c7b4';
+        ctx.font = 'italic 42px Georgia, serif';
+        ctx.fillText(`${sisFull}  •  Meri Chosen Sister`, 540, 495);
+
+        // Brass divider
+        ctx.strokeStyle = 'rgba(229,163,67,0.6)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(410, 560);
+        ctx.lineTo(670, 560);
+        ctx.stroke();
+
+        // Quote block (wrapped)
+        ctx.fillStyle = '#f7e9d3';
+        ctx.font = 'italic 44px Georgia, serif';
+        const lines = [
+          '“Khoon ka rishta nahi hai,',
+          'par dil se sagi behen se kam nahi.',
+          'Har problem theek na ho paye shayad,',
+          'par tujhse baat karke sab',
+          'halka lagta hai.”'
+        ];
+        lines.forEach((line, i) => {
+          ctx.fillText(line, 540, 675 + i * 68);
+        });
+
+        // 5 glowing diya dots
+        for (let i = 0; i < 5; i++) {
+          const dx = 420 + i * 60;
+          const dy = 1045;
+          const dg = ctx.createRadialGradient(dx, dy, 2, dx, dy, 24);
+          dg.addColorStop(0, 'rgba(255,224,140,0.95)');
+          dg.addColorStop(1, 'rgba(229,163,67,0)');
+          ctx.fillStyle = dg;
+          ctx.beginPath();
+          ctx.arc(dx, dy, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff3cf';
+          ctx.beginPath();
+          ctx.arc(dx, dy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Days & Signature
+        ctx.fillStyle = '#e5a343';
+        ctx.font = '600 24px "Segoe UI", system-ui, sans-serif';
+        ctx.fillText(`NOV 2025 — FOREVER  •  ${daysSince}+ DAYS`, 540, 1125);
+
+        ctx.fillStyle = '#fdf6ec';
+        ctx.font = 'italic 46px Georgia, serif';
+        ctx.fillText(`— Hamesha tera bhai, ${fromName}`, 540, 1210);
+
+        const dataUrl = c.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `happy-new-year-2027-${sisName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'komu'}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('Keepsake card download ho gaya!');
+      });
+
+      // ---- Atmospheric Canvas: Bokeh Fairy Lights + Warm Sparkler Fireworks ----
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = 1;
+      let bokeh = [];
+      let sparks = [];
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = `${W}px`;
+        canvas.style.height = `${H}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        bokeh = Array.from({ length: Math.min(44, Math.floor(W / 24) + 18) }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 1.5 + Math.random() * 4.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.006 + Math.random() * 0.012,
+          driftY: -0.06 - Math.random() * 0.14,
+          hue: Math.random() > 0.3 ? '245,196,112' : '226,136,102'
+        }));
+      }
+
+      const sparkColors = ['#ffd984', '#f5b453', '#fff4d6', '#e08963', '#f2cba5'];
+
+      function spawnSparkBurst(x, y, count = 26) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const spd = 1.4 + Math.random() * 3.8;
+          sparks.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.6,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.015,
+            size: 1.6 + Math.random() * 2.4,
+            color: sparkColors[Math.floor(Math.random() * sparkColors.length)]
+          });
+        }
+      }
+
+      function spawnFirework(x, y) {
+        spawnSparkBurst(x, y, 48);
+        spawnSparkBurst(x, y, 22);
+      }
+
+      function launchFireworkSalvo() {
+        const spots = [
+          [W * 0.25, H * 0.3],
+          [W * 0.72, H * 0.26],
+          [W * 0.5, H * 0.22],
+          [W * 0.35, H * 0.42],
+          [W * 0.68, H * 0.38]
+        ];
+        spots.forEach(([sx, sy], i) => {
+          setTimeout(() => spawnFirework(sx, sy), i * 380);
+        });
+      }
+
+      let frameCount = 0;
+      function renderLoop() {
+        frameCount++;
+        ctx.clearRect(0, 0, W, H);
+
+        // Soft warm dusk vignette
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.22, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+        bgGrad.addColorStop(0, 'rgba(62, 42, 29, 0.52)');
+        bgGrad.addColorStop(0.55, 'rgba(26, 20, 16, 0.3)');
+        bgGrad.addColorStop(1, 'rgba(15, 11, 9, 0.55)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Bokeh fairy lights
+        bokeh.forEach(p => {
+          p.phase += p.speed;
+          p.y += p.driftY;
+          if (p.y < -20) {
+            p.y = H + 20;
+            p.x = Math.random() * W;
+          }
+          const alpha = 0.2 + 0.38 * (0.5 + 0.5 * Math.sin(p.phase));
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5.2);
+          g.addColorStop(0, `rgba(${p.hue}, ${alpha})`);
+          g.addColorStop(1, `rgba(${p.hue}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 5.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Periodic gentle fireworks during Chapter 5 finale
+        if (fireworksActive && frameCount % 95 === 0) {
+          spawnFirework(W * (0.16 + Math.random() * 0.68), H * (0.15 + Math.random() * 0.34));
+        }
+
+        // Update & draw sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.045;
+          s.vx *= 0.985;
+          s.life -= s.decay;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, s.life);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      renderLoop();
+    })();
+  </script>
+</body>
+</html>
