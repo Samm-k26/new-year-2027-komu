@@ -1325,9 +1325,616 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* ============ MIDNIGHT COUNTDOWN GATE (1 JAN 2027 • 12:00 AM IST) ============ */
+    #nye-gate {
+      display: none;
+    }
+
+    html.nye-gate-locked,
+    html.nye-gate-locked body {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+      height: 100dvh;
+    }
+
+    html.nye-gate-locked .top-bar,
+    html.nye-gate-locked main,
+    html.nye-gate-locked #bg-canvas {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    html.nye-gate-locked #nye-gate,
+    #nye-gate.nye-gate-leaving {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 5vw, 48px);
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(229, 163, 67, 0.16), transparent 52%),
+        radial-gradient(ellipse at 18% 82%, rgba(204, 110, 78, 0.14), transparent 48%),
+        linear-gradient(175deg, #1a130f 0%, #15110e 52%, #0e0a08 100%);
+      color: var(--ink-light);
+      overflow: hidden;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.85s var(--ease-soft), transform 0.85s var(--ease-soft);
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    #nye-gate.nye-gate-leaving {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    #nye-gate::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    #nye-gate-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nye-gate-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nye-gate-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      color: var(--gold-soft);
+      background: radial-gradient(circle at 35% 30%, rgba(229, 163, 67, 0.22), rgba(35, 27, 22, 0.85));
+      box-shadow:
+        inset 0 1px 0 rgba(245, 204, 127, 0.3),
+        0 0 0 1px rgba(229, 163, 67, 0.24),
+        0 14px 34px rgba(0, 0, 0, 0.42);
+      transition: transform 0.6s var(--ease-soft), box-shadow 0.6s var(--ease-soft);
+    }
+
+    .nye-gate-emblem svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    #nye-gate.nye-final-ten .nye-gate-emblem {
+      box-shadow:
+        inset 0 1px 0 rgba(245, 204, 127, 0.45),
+        0 0 0 1px rgba(229, 163, 67, 0.48),
+        0 0 42px rgba(229, 163, 67, 0.28);
+      animation: nyePulseIcon 1s ease-in-out infinite;
+    }
+
+    .nye-gate-kicker {
+      font-family: var(--font-hand);
+      font-size: clamp(1.35rem, 4.2vw, 1.75rem);
+      font-weight: 600;
+      color: var(--gold-soft);
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+
+    .nye-gate-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 7vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink-light);
+      margin-bottom: 14px;
+    }
+
+    .nye-gate-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .nye-gate-sub {
+      font-family: var(--font-body);
+      font-size: clamp(0.92rem, 2.7vw, 1.02rem);
+      line-height: 1.65;
+      color: var(--ink-light-muted);
+      max-width: 41ch;
+      text-wrap: balance;
+      margin-bottom: clamp(26px, 5vw, 36px);
+    }
+
+    .nye-timer {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(8px, 2.4vw, 16px);
+      width: 100%;
+      margin-bottom: 24px;
+      transition: opacity 0.45s var(--ease-soft), transform 0.55s var(--ease-soft);
+    }
+
+    .nye-unit {
+      flex: 0 1 114px;
+      min-width: clamp(68px, 21vw, 96px);
+      padding: clamp(16px, 3.6vw, 24px) clamp(8px, 2vw, 14px) clamp(12px, 2.8vw, 16px);
+      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(48, 35, 27, 0.86), rgba(25, 19, 15, 0.94));
+      box-shadow:
+        inset 0 1px 0 rgba(245, 204, 127, 0.16),
+        0 0 0 1px rgba(229, 163, 67, 0.2),
+        0 18px 36px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      backdrop-filter: blur(8px);
+    }
+
+    .nye-unit[hidden] {
+      display: none !important;
+    }
+
+    .nye-digits {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 8.2vw, 3.45rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-light);
+      transition: transform 0.24s var(--ease-soft), color 0.35s ease;
+    }
+
+    .nye-digits.nye-tick {
+      transform: translateY(-2px) scale(1.03);
+      color: var(--gold-soft);
+    }
+
+    .nye-label {
+      margin-top: 9px;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(216, 199, 180, 0.72);
+    }
+
+    .nye-sep {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5.5vw, 2.6rem);
+      color: rgba(229, 163, 67, 0.55);
+      align-self: center;
+      padding-bottom: 18px;
+      line-height: 1;
+    }
+
+    .nye-sep[hidden] {
+      display: none !important;
+    }
+
+    #nye-gate.nye-final-ten .nye-unit-sec {
+      box-shadow:
+        inset 0 1px 0 rgba(245, 204, 127, 0.32),
+        0 0 0 1px rgba(229, 163, 67, 0.48),
+        0 18px 42px rgba(229, 163, 67, 0.16);
+    }
+
+    #nye-gate.nye-final-ten .nye-unit-sec .nye-digits {
+      color: var(--gold-soft);
+    }
+
+    .nye-gate-hint {
+      min-height: 1.6em;
+      font-size: 0.88rem;
+      color: rgba(245, 204, 127, 0.88);
+      letter-spacing: 0.01em;
+      margin-bottom: 22px;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-soft);
+    }
+
+    .nye-gate-hint.nye-nudge {
+      transform: scale(1.03);
+    }
+
+    .nye-gate-divider {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(229, 163, 67, 0.4), transparent);
+      margin-bottom: 16px;
+    }
+
+    .nye-gate-meta {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(216, 199, 180, 0.58);
+      line-height: 1.7;
+    }
+
+    .nye-celebration {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 20px;
+      animation: nyeBloom 0.75s var(--ease-soft) both;
+    }
+
+    .nye-celebration-year {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 14vw, 5.4rem);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nye-celebration-msg {
+      font-family: var(--font-hand);
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--ink-light);
+    }
+
+    #nye-gate.nye-unlocked .nye-timer,
+    #nye-gate.nye-unlocked .nye-gate-hint,
+    #nye-gate.nye-unlocked .nye-gate-sub {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    #nye-gate.nye-unlocked .nye-celebration {
+      display: flex;
+    }
+
+    @keyframes nyePulseIcon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    @keyframes nyeBloom {
+      0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
   </style>
+  <script>
+    (function () {
+      var target = Date.parse('2027-01-01T00:00:00+05:30');
+      window.__nyeGateTarget = target;
+      window.__nyeGateLocked = Date.now() < target;
+      if (window.__nyeGateLocked) {
+        document.documentElement.classList.add('nye-gate-locked');
+      }
+    })();
+  </script>
 </head>
 <body>
+  <div id="nye-gate" role="dialog" aria-modal="true" aria-labelledby="nye-gate-title">
+    <canvas id="nye-gate-canvas" aria-hidden="true"></canvas>
+    <div class="nye-gate-inner">
+      <div class="nye-gate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <p class="nye-gate-kicker" id="nye-gate-kicker">oye komu, itni jaldi kya hai?</p>
+      <h2 class="nye-gate-title" id="nye-gate-title">Abhi wait kar, <em id="nye-gate-name">Komu</em></h2>
+      <p class="nye-gate-sub">Jese hi ghadi mein 12:00 bajenge aur 2027 shuru hoga, yeh surprise khud khul jayega.</p>
+
+      <div class="nye-timer" id="nye-timer" aria-live="off" aria-label="Countdown to midnight 1 January 2027 IST">
+        <div class="nye-unit" id="nye-unit-days" hidden>
+          <span class="nye-digits" id="nye-days">00</span>
+          <span class="nye-label">Days</span>
+        </div>
+        <span class="nye-sep" id="nye-sep-days" aria-hidden="true" hidden>:</span>
+        <div class="nye-unit">
+          <span class="nye-digits" id="nye-hours">00</span>
+          <span class="nye-label">Hrs</span>
+        </div>
+        <span class="nye-sep" aria-hidden="true">:</span>
+        <div class="nye-unit">
+          <span class="nye-digits" id="nye-mins">00</span>
+          <span class="nye-label">Min</span>
+        </div>
+        <span class="nye-sep" aria-hidden="true">:</span>
+        <div class="nye-unit nye-unit-sec">
+          <span class="nye-digits" id="nye-secs">00</span>
+          <span class="nye-label">Sec</span>
+        </div>
+      </div>
+
+      <div class="nye-celebration" aria-live="polite">
+        <div class="nye-celebration-year">2027</div>
+        <div class="nye-celebration-msg" id="nye-celeb-msg">12 baj gaye! Happy New Year, Komu</div>
+      </div>
+
+      <p class="nye-gate-hint" id="nye-gate-hint" aria-live="polite"></p>
+      <div class="nye-gate-divider" aria-hidden="true"></div>
+      <p class="nye-gate-meta">1 Jan 2027 &bull; 12:00 AM IST<br />From <span id="nye-gate-from">Samyak</span></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var gate = document.getElementById('nye-gate');
+      if (!gate) return;
+      if (!window.__nyeGateLocked) {
+        gate.remove();
+        return;
+      }
+
+      var target = window.__nyeGateTarget || Date.parse('2027-01-01T00:00:00+05:30');
+      var params = new URLSearchParams(window.location.search);
+      var name = (params.get('name') || 'Komu').trim().slice(0, 24) || 'Komu';
+      var from = (params.get('from') || 'Samyak').trim().slice(0, 24) || 'Samyak';
+
+      document.getElementById('nye-gate-kicker').textContent = 'oye ' + name.toLowerCase() + ', itni jaldi kya hai?';
+      document.getElementById('nye-gate-name').textContent = name;
+      document.getElementById('nye-gate-from').textContent = from;
+      document.getElementById('nye-celeb-msg').textContent = '12 baj gaye! Ab call pick kar, ' + name;
+
+      var lockedEls = [];
+      function setUnderlyingInert(isInert) {
+        if (!lockedEls.length) {
+          lockedEls = Array.prototype.slice.call(document.querySelectorAll('.top-bar, main'));
+        }
+        lockedEls.forEach(function (el) {
+          el.inert = isInert;
+          if (isInert) el.setAttribute('aria-hidden', 'true');
+          else el.removeAttribute('aria-hidden');
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          if (window.__nyeGateLocked) setUnderlyingInert(true);
+        });
+      } else {
+        setUnderlyingInert(true);
+      }
+
+      var unitDays = document.getElementById('nye-unit-days');
+      var sepDays = document.getElementById('nye-sep-days');
+      var elDays = document.getElementById('nye-days');
+      var elHours = document.getElementById('nye-hours');
+      var elMins = document.getElementById('nye-mins');
+      var elSecs = document.getElementById('nye-secs');
+      var elHint = document.getElementById('nye-gate-hint');
+      var elTitle = document.getElementById('nye-gate-title');
+
+      var quips = [
+        'Abhi 12 nahi baje — thoda aur sabar kar!',
+        'Bas ghadi 12 pe aane de, phir call aayega.',
+        'Midnight pe hi khulega yeh surprise.'
+      ];
+      var quipIdx = 0;
+      var hintResetTimer = null;
+      var timerHandle = null;
+      var unlocked = false;
+      var lastSec = -1;
+
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+      // Ambient warm bokeh + spark bursts on gate canvas
+      var canvas = document.getElementById('nye-gate-canvas');
+      var ctx = canvas.getContext('2d');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W = 0, H = 0, DPR = 1, rafId = 0;
+      var bokeh = [];
+      var sparks = [];
+      var palette = ['#ffd984', '#f5b453', '#fff4d6', '#e08963'];
+
+      function resizeGateCanvas() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        bokeh = Array.from({ length: Math.min(28, Math.floor(W / 32) + 12) }, function () {
+          return {
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 1.8 + Math.random() * 4,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.008 + Math.random() * 0.012,
+            dy: -0.08 - Math.random() * 0.14,
+            rgb: Math.random() > 0.35 ? '245,196,112' : '204,110,78'
+          };
+        });
+      }
+
+      function burstSparks(x, y, count) {
+        if (reducedMotion) return;
+        for (var i = 0; i < count; i++) {
+          var a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+          var s = 1.2 + Math.random() * 3.8;
+          sparks.push({
+            x: x, y: y,
+            vx: Math.cos(a) * s,
+            vy: Math.sin(a) * s - 0.5,
+            life: 1,
+            decay: 0.016 + Math.random() * 0.016,
+            size: 1.4 + Math.random() * 2.2,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function renderGate() {
+        ctx.clearRect(0, 0, W, H);
+        bokeh.forEach(function (b) {
+          if (!reducedMotion) {
+            b.phase += b.speed;
+            b.y += b.dy;
+            if (b.y < -24) { b.y = H + 24; b.x = Math.random() * W; }
+          }
+          var al = 0.16 + 0.3 * (0.5 + 0.5 * Math.sin(b.phase));
+          var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 5);
+          g.addColorStop(0, 'rgba(' + b.rgb + ',' + al + ')');
+          g.addColorStop(1, 'rgba(' + b.rgb + ',0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r * 5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        for (var i = sparks.length - 1; i >= 0; i--) {
+          var sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.05;
+          sp.vx *= 0.98;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (!reducedMotion) {
+          rafId = requestAnimationFrame(renderGate);
+        }
+      }
+
+      resizeGateCanvas();
+      window.addEventListener('resize', resizeGateCanvas);
+      renderGate();
+
+      gate.addEventListener('pointerdown', function (e) {
+        if (unlocked) return;
+        burstSparks(e.clientX, e.clientY, 16);
+        if (Date.now() < target - 10000) {
+          elHint.textContent = quips[quipIdx % quips.length];
+          quipIdx++;
+          elHint.classList.remove('nye-nudge');
+          void elHint.offsetWidth;
+          elHint.classList.add('nye-nudge');
+          clearTimeout(hintResetTimer);
+          hintResetTimer = setTimeout(function () {
+            if (!unlocked && Date.now() < target - 10000) elHint.textContent = '';
+          }, 2600);
+        }
+      });
+
+      function finishUnlock() {
+        if (unlocked) return;
+        unlocked = true;
+        clearTimeout(timerHandle);
+        clearTimeout(hintResetTimer);
+        gate.classList.remove('nye-final-ten');
+        gate.classList.add('nye-unlocked');
+        document.getElementById('nye-gate-kicker').textContent = '2027 aa gaya!';
+        elTitle.textContent = 'Happy New Year';
+        burstSparks(W * 0.5, H * 0.44, 48);
+        setTimeout(function () { burstSparks(W * 0.28, H * 0.34, 30); }, 220);
+        setTimeout(function () { burstSparks(W * 0.72, H * 0.36, 30); }, 420);
+
+        setTimeout(function () {
+          window.__nyeGateLocked = false;
+          setUnderlyingInert(false);
+          document.documentElement.classList.remove('nye-gate-locked');
+          gate.classList.add('nye-gate-leaving');
+          window.dispatchEvent(new Event('resize'));
+          if (typeof window.__nyeOnUnlock === 'function') {
+            window.__nyeOnUnlock();
+          }
+          setTimeout(function () {
+            cancelAnimationFrame(rafId);
+            window.removeEventListener('resize', resizeGateCanvas);
+            document.removeEventListener('visibilitychange', onVisChange);
+            if (gate.parentNode) gate.parentNode.removeChild(gate);
+          }, 920);
+        }, 1600);
+      }
+
+      function tick() {
+        if (unlocked) return;
+        var rem = target - Date.now();
+        if (rem <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMins.textContent = '00';
+          elSecs.textContent = '00';
+          finishUnlock();
+          return;
+        }
+        var totalSec = Math.ceil(rem / 1000);
+        var d = Math.floor(totalSec / 86400);
+        var h = Math.floor((totalSec % 86400) / 3600);
+        var m = Math.floor((totalSec % 3600) / 60);
+        var s = totalSec % 60;
+
+        if (d > 0) {
+          unitDays.hidden = false;
+          sepDays.hidden = false;
+          elDays.textContent = pad(d);
+        } else {
+          unitDays.hidden = true;
+          sepDays.hidden = true;
+        }
+        elHours.textContent = pad(h);
+        elMins.textContent = pad(m);
+        elSecs.textContent = pad(s);
+
+        if (s !== lastSec) {
+          lastSec = s;
+          elSecs.classList.remove('nye-tick');
+          void elSecs.offsetWidth;
+          elSecs.classList.add('nye-tick');
+          setTimeout(function () { elSecs.classList.remove('nye-tick'); }, 220);
+        }
+
+        if (rem <= 10000) {
+          gate.classList.add('nye-final-ten');
+          elHint.textContent = 'Bas kuch hi seconds... 2027 aa raha hai!';
+        }
+
+        var nextDelay = rem <= 1000 ? Math.max(20, rem) : ((rem % 1000) || 1000) + 12;
+        timerHandle = setTimeout(tick, Math.min(1020, nextDelay));
+      }
+
+      function onVisChange() {
+        if (!document.hidden && !unlocked) {
+          clearTimeout(timerHandle);
+          tick();
+        }
+      }
+      document.addEventListener('visibilitychange', onVisChange);
+      tick();
+    })();
+  </script>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <header class="top-bar">
@@ -1714,7 +2321,7 @@
           ringGain.gain.value = 0.34;
           ringGain.connect(audioCtx.destination);
           audioCtx.addEventListener('statechange', () => {
-            if (audioCtx.state === 'running' && !callPickedUp && currentIdx === 0 && !ringMutedByUser && !ringActive) {
+            if (!window.__nyeGateLocked && audioCtx.state === 'running' && !callPickedUp && currentIdx === 0 && !ringMutedByUser && !ringActive) {
               beginRingLoop();
             }
           });
@@ -1982,7 +2589,7 @@
       }
 
       function beginRingLoop() {
-        if (callPickedUp || currentIdx !== 0 || ringMutedByUser || ringActive) return;
+        if (window.__nyeGateLocked || callPickedUp || currentIdx !== 0 || ringMutedByUser || ringActive) return;
         ringActive = true;
         callStage.classList.add('ringing');
         if (ringTapNote) ringTapNote.classList.remove('show');
@@ -2013,6 +2620,7 @@
       }
 
       function onFirstUnlock(e) {
+        if (window.__nyeGateLocked) return;
         if (callPickedUp || currentIdx !== 0 || ringMutedByUser) {
           removeUnlockListeners();
           return;
@@ -2040,7 +2648,7 @@
       }
 
       function tryStartRingtone(fromGesture) {
-        if (callPickedUp || currentIdx !== 0 || ringMutedByUser) return;
+        if (window.__nyeGateLocked || callPickedUp || currentIdx !== 0 || ringMutedByUser) return;
         const ctx = ensureCtx();
         if (!ctx) return;
 
@@ -2104,8 +2712,17 @@
         }, 1500);
       });
 
-      // Attempt to ring immediately when the link opens
-      tryStartRingtone(false);
+      // Attempt to ring immediately when the link opens (after midnight unlock)
+      if (!window.__nyeGateLocked) {
+        tryStartRingtone(false);
+      } else {
+        window.__nyeOnUnlock = () => {
+          if (!callPickedUp && currentIdx === 0 && !ringMutedByUser) {
+            tryStartRingtone(false);
+          }
+          updateSoundUI();
+        };
+      }
       updateSoundUI();
 
       // ---- Chapter 2: Comfort Call Dialer ----
